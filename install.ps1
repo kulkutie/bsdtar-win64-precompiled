@@ -46,12 +46,15 @@ try {
     $sumsPath = Join-Path $work "SHA256SUMS.txt"
 
     Write-Host "==> Downloading $($zipAsset.name) ..."
-    Invoke-WebRequest -Uri $zipAsset.browser_download_url  -OutFile $zipPath  -Headers $Headers
-    Invoke-WebRequest -Uri $sumsAsset.browser_download_url -OutFile $sumsPath -Headers $Headers
+    Invoke-WebRequest -Uri $zipAsset.browser_download_url -OutFile $zipPath -Headers $Headers
+    # Invoke-RestMethod returns the text as a string on both PS5.1 and PS7
+    # (Invoke-WebRequest may return a byte array for text assets on PS7).
+    $sumsText = Invoke-RestMethod -Uri $sumsAsset.browser_download_url -Headers $Headers
+    Set-Content -Path $sumsPath -Value $sumsText -Encoding ascii
 
     # 3) Verify the zip against SHA256SUMS.txt.
     $expected = $null
-    foreach ($line in Get-Content $sumsPath) {
+    foreach ($line in (Get-Content $sumsPath)) {
         if ($line -match '^\s*([0-9a-fA-F]{64})\s+\*?(.+?)\s*$') {
             if ($Matches[2].Trim() -eq $zipAsset.name) {
                 $expected = $Matches[1].ToLower()
