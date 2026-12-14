@@ -33,15 +33,26 @@ No runtime installation is required — the package is self-contained. Pick eith
 Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' built-in **"Extract All..."** (right-click the `.zip` file and choose *Extract All...*).
 
 1. Download the latest `bsdtar-*-win64.zip` from [Releases](../../releases/latest).
-2. Right-click the `.zip` → **Extract All...** (or open it with WinRAR / 7-Zip) and extract it to a temporary folder.
-3. Open the extracted top-level folder (`bsdtar-<version>-win64`) and copy **all of its contents** — `bsdtar.exe`, the other `.exe` files, every `.dll`, and the `licenses\` folder — into **`C:\Tool\tar3\`**, so that this file exists:
+2. Right-click the `.zip` → **Extract All...** (or open it with WinRAR / 7-Zip) and extract it to a temporary folder. The archive contains one top-level folder, `bsdtar-<version>-win64\`.
+3. Create **`C:\Tool\tar3\`** if it does not exist. Open the extracted **`bsdtar-<version>-win64\`** folder, select **everything inside it** (press **Ctrl + A** — the 22 binaries, `README.md`, and the `licenses\` folder), and **copy** (**Ctrl + C**) them. Then open **`C:\Tool\tar3\`** and **paste** (**Ctrl + V**) them there.
+
+   **Do not copy the `bsdtar-<version>-win64` folder itself** into `C:\Tool\tar3\` — after this step `C:\Tool\tar3\` must contain the files directly, with **no `bsdtar-<version>-win64\` subfolder**. The final layout is:
 
    ```text
-   C:\Tool\tar3\bsdtar.exe
+   C:\Tool\tar3\                          <- level 3 (C:\ = 1, Tool = 2, tar3 = 3)
+   ├── bsdtar.exe
+   ├── bsdcat.exe
+   ├── bsdcpio.exe
+   ├── bsdunzip.exe
+   ├── iconv.exe
+   ├── *.dll (17 files, including libgcc_s_seh-1.dll)
+   ├── README.md
+   └── licenses\                          <- level 4: 17 license texts
+       └── *.txt
    ```
 
-   If you instead copy the whole top-level folder into `C:\Tool\tar3\`, the binaries sit one level deeper (`C:\Tool\tar3\bsdtar-<version>-win64\bsdtar.exe`); use that deeper folder as the PATH entry in step 4.
-4. Add the install folder to the **system** `PATH` manually: press **Win + R**, type `sysdm.cpl`, and press **Enter**. Open the **Advanced** tab → **Environment Variables...**. Under **System variables**, select **Path** (create it with **New** if it does not exist) → **Edit...** → **New**, then add **`C:\Tool\tar3`** (or the deeper folder from step 3). Click **OK** on every window. To set a user-only `PATH` instead, edit **Path** under **User variables** (no administrator needed).
+   The 22 binaries (5 `.exe` + 17 `.dll`) and `README.md` sit directly in `C:\Tool\tar3\` (level 3), and the `licenses\` folder with its 17 license texts sits one level deeper at level 4 (`C:\Tool\tar3\licenses\`).
+4. Add **`C:\Tool\tar3`** to the **system** `PATH` manually: press **Win + R**, type `sysdm.cpl`, and press **Enter**. Open the **Advanced** tab → **Environment Variables...**. Under **System variables**, select **Path** (create it with **New** if it does not exist) → **Edit...** → **New**, then add **`C:\Tool\tar3`** (the folder that directly contains `bsdtar.exe`). Click **OK** on every window. To set a user-only `PATH` instead, edit **Path** under **User variables** (no administrator needed).
 5. Open a **new** terminal (PowerShell or Command Prompt) and run:
 
    ```powershell
