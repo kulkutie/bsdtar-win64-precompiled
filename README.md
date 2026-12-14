@@ -26,6 +26,20 @@ Both packing and unpacking are supported, including streamed archives, encrypted
 
 No runtime installation required. Extract the archive and run.
 
+## Command-line install (Windows x64)
+
+`bsdtar 3.8.11` / `libarchive 3.8.11` (MinGW-w64 GCC 14, win32 threads), SHA256-verified. Install via Scoop, or run the one-line PowerShell installer (downloads the latest release, verifies checksum, adds a user-level PATH):
+
+```powershell
+scoop bucket add kulkutie https://github.com/kulkutie/scoop-bucket
+scoop install bsdtar
+
+# or, without any package manager:
+irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/install.ps1 | iex
+```
+
+Open a new terminal and verify with `bsdtar --version` (expected `bsdtar 3.8.11 - libarchive 3.8.11`).
+
 ## Quick start
 
 1. Download the latest `bsdtar-*-win64.zip` from [Releases](../../releases/latest).
