@@ -63,13 +63,18 @@ Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' bui
 
 ### Option B — Command-line install (Scoop or PowerShell)
 
-`bsdtar 3.8.11` (libarchive core 3.8.11; MinGW-w64 GCC 14, win32 threads), SHA256-verified. Install via Scoop, or run the one-line PowerShell installer (downloads the latest release, verifies checksum, adds a user-level PATH):
+Both command-line methods lay the files out exactly like Option A: the 22 binaries and `README.md` sit at the root of the install folder, `licenses\` sits one level below, and there is **no version subfolder**.
+
+**Scoop** — installs under Scoop's own `~/scoop/apps/bsdtar/current/` (the `current` folder has the same flat layout as `C:\Tool\tar3\`), and Scoop shims the five `.exe` files into your PATH automatically:
 
 ```powershell
 scoop bucket add kulkutie https://github.com/kulkutie/scoop-bucket
 scoop install bsdtar
+```
 
-# or, without any package manager:
+**One-line PowerShell installer** — downloads the latest release, verifies SHA256, and installs the same flat layout to `C:\Tool\tar3` (identical to Option A), then adds `C:\Tool\tar3` to the **system** PATH. Run it in an **elevated** PowerShell (right-click *Windows PowerShell* → **Run as administrator**):
+
+```powershell
 irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/install.ps1 | iex
 ```
 

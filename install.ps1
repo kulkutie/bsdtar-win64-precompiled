@@ -1,15 +1,16 @@
 # install.ps1 - One-line installer for bsdtar-win64-precompiled (Windows x64)
 #
-# Usage (PowerShell 5.1+ / PowerShell 7):
+# Usage (PowerShell 5.1+ / PowerShell 7), run as Administrator:
 #   irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/install.ps1 | iex
 #
-# Installs the latest GitHub Release (or -Tag 3.8.11.0), verifies SHA256,
-# extracts to %LOCALAPPDATA%\Programs\bsdtar (user-level, no admin), and adds
-# that directory to the user PATH.
+# Installs the latest GitHub Release (or -Tag 3.8.11.0), verifies SHA256, then
+# extracts the top-level folder's CONTENTS flat into C:\Tool\tar3 (no version
+# subfolder: the 22 binaries + README.md sit directly in C:\Tool\tar3, and
+# licenses\ sits one level below), and adds C:\Tool\tar3 to the system PATH.
 
 param(
     [string]$Tag = "",
-    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "Programs\bsdtar")
+    [string]$InstallDir = "C:\Tool\tar3"
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,6 +24,12 @@ $Headers  = @{ "User-Agent" = "bsdtar-installer" }
 
 function Fail([string]$Message) { throw $Message }
 
+# 0) This layout writes to C:\Tool and the system (Machine) PATH, so elevation is required.
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+    Fail "This installer writes to '$InstallDir' and the system (Machine) PATH, so it must run in an elevated PowerShell.`nRight-click Windows PowerShell -> 'Run as administrator', then run:`n  irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/install.ps1 | iex"
+}
+
 # 1) Resolve the release (latest by default, or an explicit tag).
 if ($Tag) {
     $release = Invoke-RestMethod -Uri "$ApiBase/releases/tags/$Tag" -Headers $Headers
@@ -32,10 +39,10 @@ if ($Tag) {
 $Tag = $release.tag_name
 Write-Host "==> Release: $Tag ($($release.name))"
 
-# 2) Locate the Windows x64 zip and its SHA256SUMS.txt.
-$zipAsset  = $release.assets | Where-Object { $_.name -match '^bsdtar-.*-win64\.zip$' } | Select-Object -First 1
+# 2) Locate the four-part Windows x64 zip and its SHA256SUMS.txt.
+$zipAsset  = $release.assets | Where-Object { $_.name -match '^bsdtar-\d+\.\d+\.\d+\.\d+-win64\.zip$' } | Select-Object -First 1
 $sumsAsset = $release.assets | Where-Object { $_.name -eq 'SHA256SUMS.txt' } | Select-Object -First 1
-if (-not $zipAsset)  { Fail "No bsdtar-*-win64.zip asset found in release $Tag." }
+if (-not $zipAsset)  { Fail "No four-part bsdtar-<x.x.x.x>-win64.zip asset found in release $Tag." }
 if (-not $sumsAsset) { Fail "No SHA256SUMS.txt asset found in release $Tag." }
 
 $work = Join-Path $env:TEMP ("bsdtar-install-" + [guid]::NewGuid().ToString("N"))
@@ -69,29 +76,31 @@ try {
     }
     Write-Host "==> SHA256 verified: $actual"
 
-    # 4) Extract and move the top-level folder into the install directory.
+    # 4) Extract, then move the top-level folder's CONTENTS flat into the install dir.
     $extractDir = Join-Path $work "extract"
     Expand-Archive -Path $zipPath -DestinationPath $extractDir -Force
     $top = Get-ChildItem -Directory $extractDir | Select-Object -First 1
     if (-not $top) { Fail "Archive does not contain a top-level folder." }
 
-    $parent = Split-Path $InstallDir -Parent
-    if ($parent -and -not (Test-Path $parent)) {
-        New-Item -ItemType Directory -Force -Path $parent | Out-Null
-    }
+    # Clean the target so a re-install cannot leave stale files or an old version shell.
     if (Test-Path $InstallDir) { Remove-Item -Recurse -Force $InstallDir }
-    Move-Item -Path $top.FullName -Destination $InstallDir
+    New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
-    # 5) Add the install directory to the user PATH (idempotent).
-    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-    $parts = @($userPath -split ';' | Where-Object { $_ -ne '' })
+    # Move the contents of the top-level folder (not the folder itself) into $InstallDir,
+    # giving C:\Tool\tar3\bsdtar.exe ... and C:\Tool\tar3\licenses\ (no version subfolder).
+    Get-ChildItem -Path $top.FullName -Force | Move-Item -Destination $InstallDir -Force
+
+    # 5) Add the install directory to the system (Machine) PATH (idempotent).
+    $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
+    $parts = @($machinePath -split ';' | Where-Object { $_ -ne '' })
     if ($parts -notcontains $InstallDir) {
-        [Environment]::SetEnvironmentVariable("Path", (($parts + $InstallDir) -join ';'), "User")
-        Write-Host "==> Added to user PATH: $InstallDir"
+        [Environment]::SetEnvironmentVariable("Path", (($parts + $InstallDir) -join ';'), "Machine")
+        Write-Host "==> Added to system PATH: $InstallDir"
     } else {
-        Write-Host "==> Already in user PATH: $InstallDir"
+        Write-Host "==> Already in system PATH: $InstallDir"
     }
-    $env:Path = "$InstallDir;$env:Path"
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ';' +
+                [Environment]::GetEnvironmentVariable("Path", "User")
 
     # 6) Verify the binary runs.
     $exe = Join-Path $InstallDir "bsdtar.exe"
