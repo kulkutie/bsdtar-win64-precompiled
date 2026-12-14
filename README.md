@@ -1,6 +1,6 @@
 # This bsdtar is compiled from the libarchive original source code.
 
-Precompiled bsdtar | libarchive for Windows — ready to run on Windows 11|10|7.
+Precompiled bsdtar (tar CLI archiver) for Windows — ready to run on Windows 11|10|7.
 
 A general-purpose command-line archiver built on the latest libarchive core, bundled with modern compression algorithms and shipped as a self-contained Windows x64 package. Built to GJB/Z process specifications.
 
@@ -24,11 +24,35 @@ Both packing and unpacking are supported, including streamed archives, encrypted
 | Windows 10 | x64          | ✅ Tested     |
 | Windows 7  | x64          | ✅ Compatible |
 
-No runtime installation required. Extract the archive and run.
+## Installation on Windows
 
-## Command-line install (Windows x64)
+No runtime installation is required — the package is self-contained. Pick either option below.
 
-`bsdtar 3.8.11` / `libarchive 3.8.11` (MinGW-w64 GCC 14, win32 threads), SHA256-verified. Install via Scoop, or run the one-line PowerShell installer (downloads the latest release, verifies checksum, adds a user-level PATH):
+### Option A — Manual extraction (no command line needed)
+
+Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' built-in **"Extract All..."** (right-click the `.zip` file and choose *Extract All...*).
+
+1. Download the latest `bsdtar-*-win64.zip` from [Releases](../../releases/latest).
+2. Right-click the `.zip` → **Extract All...** (or open it with WinRAR / 7-Zip) and extract it to a temporary folder.
+3. Open the extracted top-level folder (`bsdtar-<version>-win64`) and copy **all of its contents** — `bsdtar.exe`, the other `.exe` files, every `.dll`, and the `licenses\` folder — into **`C:\Tool\tar3\`**, so that this file exists:
+
+   ```text
+   C:\Tool\tar3\bsdtar.exe
+   ```
+
+   If you instead copy the whole top-level folder into `C:\Tool\tar3\`, the binaries sit one level deeper (`C:\Tool\tar3\bsdtar-<version>-win64\bsdtar.exe`); use that deeper folder as the PATH entry in step 4.
+4. Add the install folder to the **system** `PATH` manually: press **Win + R**, type `sysdm.cpl`, and press **Enter**. Open the **Advanced** tab → **Environment Variables...**. Under **System variables**, select **Path** (create it with **New** if it does not exist) → **Edit...** → **New**, then add **`C:\Tool\tar3`** (or the deeper folder from step 3). Click **OK** on every window. To set a user-only `PATH` instead, edit **Path** under **User variables** (no administrator needed).
+5. Open a **new** terminal (PowerShell or Command Prompt) and run:
+
+   ```powershell
+   bsdtar --version
+   ```
+
+   Expected output starts with `bsdtar 3.8.11 - libarchive 3.8.11`.
+
+### Option B — Command-line install (Scoop or PowerShell)
+
+`bsdtar 3.8.11` (libarchive core 3.8.11; MinGW-w64 GCC 14, win32 threads), SHA256-verified. Install via Scoop, or run the one-line PowerShell installer (downloads the latest release, verifies checksum, adds a user-level PATH):
 
 ```powershell
 scoop bucket add kulkutie https://github.com/kulkutie/scoop-bucket
@@ -42,9 +66,7 @@ Open a new terminal and verify with `bsdtar --version` (expected `bsdtar 3.8.11 
 
 ## Quick start
 
-1. Download the latest `bsdtar-*-win64.zip` from [Releases](../../releases/latest).
-2. Extract to a directory, e.g. `C:\Tool\tar3\`.
-3. Add that directory to `PATH` (optional), or call `bsdtar.exe` directly.
+After installation (see [Installation on Windows](#installation-on-windows)), open a terminal in any folder and run `bsdtar`:
 
 ```powershell
 # Create a zstd archive with compression level 6
