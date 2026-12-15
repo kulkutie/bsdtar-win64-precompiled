@@ -1,6 +1,6 @@
 #### This bsdtar is compiled from the libarchive original source code.
 
-Precompiled bsdtar (tar CLI archiver) for Windows — ready to run on Windows 11|10|7.
+A **pre-built-binary** bsdtar (**tar CLI archiver**) for Windows — **ready to run on Windows 11|10|7** as a packaging-unpacking tool.
 
 A general-purpose command-line archiver built on the latest libarchive core, bundled with modern compression algorithms and shipped as a self-contained Windows x64 package. Built to GJB/Z process specifications.
 
