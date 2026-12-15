@@ -106,7 +106,7 @@ if (($machinePath -split ';') -notcontains $pathEntry) {
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
             [Environment]::GetEnvironmentVariable('Path', 'User')
 
-bsdtar --version
+bsdtar --version```
 
 #### Quick start
 
