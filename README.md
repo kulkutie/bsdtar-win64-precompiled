@@ -150,7 +150,7 @@ Build, verification, and packaging steps are carried out under a documented, rep
 
 #### Downloads
 
-See Releases. Each release provides:
+See [Releases](../../releases/latest). Each [release](../../releases) provides:
 
 | Asset | Purpose |
 | --- | --- |
