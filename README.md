@@ -1,11 +1,11 @@
-# This bsdtar is compiled from the libarchive original source code.
+### This bsdtar is compiled from the libarchive original source code.
 
 Precompiled bsdtar (tar CLI archiver) for Windows — ready to run on Windows 11|10|7.
 
 A general-purpose command-line archiver built on the latest libarchive core, bundled with modern compression algorithms and shipped as a self-contained Windows x64 package. Built to GJB/Z process specifications.
 
 ---
-## What it is
+### What it is
 
 `bsdtar` is a full-featured tar implementation built on `libarchive`, supporting a wide range of archive formats and compression filters. This repository provides **precompiled, ready-to-use Windows binaries** — no toolchain, no build step, no dependency hunting.
 
@@ -16,7 +16,7 @@ A general-purpose command-line archiver built on the latest libarchive core, bun
 
 Both packing and unpacking are supported, including streamed archives, encrypted ZIP, and multi-format auto-detection on read.
 
-## Supported systems
+### Supported systems
 
 | OS         | Architecture | Status       |
 | ---------- | ------------ | ------------ |
@@ -24,7 +24,7 @@ Both packing and unpacking are supported, including streamed archives, encrypted
 | Windows 10 | x64          | ✅ Tested     |
 | Windows 7  | x64          | ✅ Compatible |
 
-## Installation on Windows
+### Installation on Windows
 
 No runtime installation is required — the package is self-contained. Pick either option below.
 
@@ -80,7 +80,7 @@ irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/ins
 
 Open a new terminal and verify with `bsdtar --version` (expected `bsdtar 3.8.11 - libarchive 3.8.11`).
 
-## Quick start
+### Quick start
 
 After installation (see [Installation on Windows](#installation-on-windows)), open a terminal in any folder and run `bsdtar`:
 
@@ -97,7 +97,7 @@ bsdtar -tvf backup.tar.zst
 
 The `-a` flag tells bsdtar to pick the compression filter from the output filename. Omitting it produces an uncompressed tar regardless of the extension.
 
-## Build characteristics
+### Build characteristics
 
 - Architecture: x64, PE32+
 - Linking: dynamic — bsdtar.exe links libarchive.dll, which links the individual compression libraries
@@ -107,7 +107,7 @@ The `-a` flag tells bsdtar to pick the compression filter from the output filena
 
 Full dependency list and version matrix are included in each release's README.md.
 
-## GJB/Z compliance
+### GJB/Z compliance
 
 This build is produced following GJB/Z (Chinese national military standard — guiding technical documents) process specifications, including:
 
@@ -119,7 +119,7 @@ Build, verification, and packaging steps are carried out under a documented, rep
 > 
 > GJB/Z are guidance documents under the Chinese national military standard system (GJB). Compliance here refers to adherence to the documented process recommendations; it is not a certification.
 
-## Downloads
+### Downloads
 
 See Releases. Each release provides:
 
@@ -130,6 +130,6 @@ See Releases. Each release provides:
 | bsdtar-*-win64_*.tar.zst | Out-of-Band (OOB) emergency backup, not for general distribution |
 | SHA256SUMS.txt | Checksums for all assets |
 
-## License
+### License
 
 bsdtar and libarchive are distributed under the BSD 2-Clause License. All bundled third-party components retain their original licenses — see the `licenses/` directory inside each release package.
