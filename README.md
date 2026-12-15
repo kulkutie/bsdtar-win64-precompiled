@@ -148,7 +148,7 @@ Build, verification, and packaging steps are carried out under a documented, rep
 > 
 > GJB/Z are guidance documents under the Chinese national military standard system (GJB). Compliance here refers to adherence to the documented process recommendations; it is not a certification.
 
-#### Downloads
+#### Downloads [Assets](../../releases/latest)
 
 See [Releases](../../releases/latest). Each [release](../../releases) provides:
 
