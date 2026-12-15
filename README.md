@@ -28,7 +28,7 @@ Both packing and unpacking are supported, including streamed archives, encrypted
 
 No runtime installation is required — the package is self-contained. Pick either option below.
 
-### Option A — Manual extraction (no command line needed)
+### scene1: Manual extraction (no command line needed)
 
 Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' built-in **"Extract All..."** (right-click the `.zip` file and choose *Extract All...*).
 
@@ -61,18 +61,18 @@ Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' bui
 
    Expected output starts with `bsdtar 3.8.11 - libarchive 3.8.11`.
 
-### Option B — Command-line install (Scoop or PowerShell)
+### scene2: Command-line install (Scoop or PowerShell)
 
-Both command-line methods lay the files out exactly like Option A: the 22 binaries and `README.md` sit at the root of the install folder, `licenses\` sits one level below, and there is **no version subfolder**.
+Both command-line methods lay the files out exactly like scene1: the 22 binaries and `README.md` sit at the root of the install folder, `licenses\` sits one level below, and there is **no version subfolder**.
 
-**Scoop** — installs under Scoop's own `~/scoop/apps/bsdtar/current/` (the `current` folder has the same flat layout as `C:\Tool\tar3\`), and Scoop shims the five `.exe` files into your PATH automatically:
+**Scoop** — installs under Scoop's own `~\scoop\apps\bsdtar\current\` (the `current` folder has the same flat layout as `C:\Tool\tar3\`), and Scoop shims the five `.exe` files into your PATH automatically:
 
 ```powershell
 scoop bucket add kulkutie https://github.com/kulkutie/scoop-bucket
 scoop install bsdtar
 ```
 
-**One-line PowerShell installer** — downloads the latest release, verifies SHA256, and installs the same flat layout to `C:\Tool\tar3` (identical to Option A), then adds `C:\Tool\tar3` to the **system** PATH. Run it in an **elevated** PowerShell (right-click *Windows PowerShell* → **Run as administrator**):
+**One-line PowerShell installer** — downloads the latest release, verifies SHA256, and installs the same flat layout to `C:\Tool\tar3` (identical to scene1), then adds `C:\Tool\tar3` to the **system** PATH. Run it in an **elevated** PowerShell (right-click *Windows PowerShell* → **Run as administrator**):
 
 ```powershell
 irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/install.ps1 | iex
