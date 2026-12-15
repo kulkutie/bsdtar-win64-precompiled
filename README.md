@@ -32,7 +32,7 @@ No runtime installation is required — the package is self-contained. Pick eith
 
 Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' built-in **"Extract All..."** (right-click the `.zip` file and choose *Extract All...*).
 
-1. Download the latest `bsdtar-*-win64.zip` from [Releases](../../releases/latest).
+1. Download the latest `bsdtar-*-win64.zip` from **Assets** at the bottom of [Releases](../../releases/latest).
 2. Right-click the `.zip` → **Extract All...** (or open it with WinRAR / 7-Zip) and extract it to a temporary folder. The archive contains one top-level folder, `bsdtar-<version>-win64\`.
 3. Create **`C:\Tool\tar3\`** if it does not exist. Open the extracted **`bsdtar-<version>-win64\`** folder, select **everything inside it** (press **Ctrl + A** — the 22 binaries, `README.md`, and the `licenses\` folder), and **copy** (**Ctrl + C**) them. Then open **`C:\Tool\tar3\`** and **paste** (**Ctrl + V**) them there.
 
