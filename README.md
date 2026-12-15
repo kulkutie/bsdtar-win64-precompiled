@@ -61,7 +61,7 @@ Use any archive tool you already have — **WinRAR**, **7-Zip**, or Windows' bui
 
    Expected output starts with `bsdtar 3.8.11 - libarchive 3.8.11`.
 
-#### scene2: Command-line install (Scoop or PowerShell)
+#### scene2: online command-line installation (Scoop or PowerShell)
 
 Both command-line methods lay the files out exactly like scene1: the 22 binaries and `README.md` sit at the root of the install folder, `licenses\` sits one level below, and there is **no version subfolder**.
 
@@ -79,6 +79,34 @@ irm https://raw.githubusercontent.com/kulkutie/bsdtar-win64-precompiled/main/ins
 ```
 
 Open a new terminal and verify with `bsdtar --version` (expected `bsdtar 3.8.11 - libarchive 3.8.11`).
+
+#### scene3: offline command-line installation & configuration
+
+The commands below extract the archive with 7-Zip and place `bsdtar.exe` and all runtime DLLs under `C:\Tool\tar3\`, then add that directory to the **system** `PATH`.
+
+> Requirements: 7-Zip installed (`7z.exe` in `PATH`); PowerShell started **as Administrator**.
+
+```powershell
+$archive = '.\bsdtar-3.8.11-win64.zip'
+$dest    = 'C:\Tool\tar3'
+$staging = Join-Path $dest '_extract'
+
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
+7z x $archive -o"$staging" -y | Out-Null
+Move-Item -Path (Join-Path $staging 'bsdtar-3.8.11-win64\*') -Destination $dest -Force
+Remove-Item -Recurse -Force $staging
+
+$pathEntry  = $dest
+$machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+if (($machinePath -split ';') -notcontains $pathEntry) {
+    [Environment]::SetEnvironmentVariable('Path', "$machinePath;$pathEntry", 'Machine')
+}
+
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' +
+            [Environment]::GetEnvironmentVariable('Path', 'User')
+
+bsdtar --version
 
 #### Quick start
 
